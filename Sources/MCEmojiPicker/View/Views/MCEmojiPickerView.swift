@@ -42,6 +42,13 @@ final class MCEmojiPickerView: UIView {
     // MARK: - Public Properties
     
     public var selectedEmojiCategoryTintColor = Constants.defaultSelectedEmojiCategoryTintColor
+
+    var searchEmptyView: UIView? {
+        didSet {
+            oldValue?.removeFromSuperview()
+            installSearchEmptyViewIfNeeded()
+        }
+    }
     
     // MARK: - Constants
     
@@ -67,6 +74,8 @@ final class MCEmojiPickerView: UIView {
         static let searchBarSideInset: CGFloat = 24
         static let searchBarCornerRadius: CGFloat = 12
         static let searchBarBackgroundColor: UIColor = .mcBackgroundNeutralTertiary
+
+        static let searchEmptyViewTopInset: CGFloat = 154
     }
     
     // MARK: - Private Properties
@@ -142,6 +151,7 @@ final class MCEmojiPickerView: UIView {
     private var previewContainerView = UIView()
     private var categoryViews = [MCTouchableEmojiCategoryView]()
     private var didSetupLayout = false
+    private var isSearchEmptyStateVisible = false
     
     private weak var delegate: MCEmojiPickerViewDelegate?
     
@@ -180,6 +190,11 @@ final class MCEmojiPickerView: UIView {
     public func reloadCollectionView() {
         collectionView.reloadData()
     }
+
+    public func setSearchEmptyStateVisible(_ isVisible: Bool) {
+        isSearchEmptyStateVisible = isVisible
+        searchEmptyView?.isHidden = !isVisible
+    }
     
     // MARK: - Private Methods
     
@@ -212,6 +227,7 @@ final class MCEmojiPickerView: UIView {
         addSubview(grabberView)
         addSubview(searchBar)
         addSubview(collectionView)
+        installSearchEmptyViewIfNeeded()
         addSubview(categoriesBackgroundView)
         addSubview(categoriesStackView)
         
@@ -252,6 +268,19 @@ final class MCEmojiPickerView: UIView {
         
         collectionView.contentInset.bottom = Constants.categoriesStackViewHeight + 8
         collectionView.verticalScrollIndicatorInsets.bottom = Constants.categoriesStackViewHeight + 8
+    }
+
+    private func installSearchEmptyViewIfNeeded() {
+        guard let searchEmptyView, searchEmptyView.superview == nil else { return }
+
+        addSubview(searchEmptyView)
+        searchEmptyView.translatesAutoresizingMaskIntoConstraints = false
+        searchEmptyView.isHidden = !isSearchEmptyStateVisible
+
+        NSLayoutConstraint.activate([
+            searchEmptyView.topAnchor.constraint(equalTo: topAnchor, constant: Constants.searchEmptyViewTopInset),
+            searchEmptyView.centerXAnchor.constraint(equalTo: centerXAnchor),
+        ])
     }
     
     private func setupCategoryViews() {

@@ -57,6 +57,14 @@ final class MCEmojiPickerViewModel: MCEmojiPickerViewModelProtocol {
         }
         return filteredCategories
     }
+
+    public var isSearchActive: Bool {
+        !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    public var isSearchResultEmpty: Bool {
+        isSearchActive && filteredCategories.allSatisfy { $0.emojis.isEmpty }
+    }
     
     // MARK: - Private Properties
     

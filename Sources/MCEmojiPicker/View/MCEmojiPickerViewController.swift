@@ -49,6 +49,14 @@ public final class MCEmojiPickerViewController: UIViewController {
             emojiPickerView.selectedEmojiCategoryTintColor = selectedEmojiCategoryTintColor
         }
     }
+
+    /// Optional view displayed when a non-empty emoji search has no matching results.
+    public var searchEmptyView: UIView? {
+        didSet {
+            emojiPickerView.searchEmptyView = searchEmptyView
+            updateSearchEmptyStateVisibility()
+        }
+    }
     
     public var feedBackGeneratorStyle: UIImpactFeedbackGenerator.FeedbackStyle? = .light {
         didSet {
@@ -311,5 +319,12 @@ extension MCEmojiPickerViewController: MCEmojiPickerViewDelegate {
     func searchEmojis(with text: String) {
         viewModel.searchText = text
         emojiPickerView.reloadCollectionView()
+        updateSearchEmptyStateVisibility()
+    }
+}
+
+private extension MCEmojiPickerViewController {
+    func updateSearchEmptyStateVisibility() {
+        emojiPickerView.setSearchEmptyStateVisible(viewModel.isSearchResultEmpty)
     }
 }
