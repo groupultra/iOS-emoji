@@ -115,7 +115,7 @@ final class MCEmojiPickerView: UIView {
     }()
     
     private let collectionView: UICollectionView = {
-        let layout = MCEmojiPickerFlowLayout()
+        let layout = UICollectionViewFlowLayout()
         layout.sectionHeadersPinToVisibleBounds = true
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
         collectionView.verticalScrollIndicatorInsets.top = Constants.verticalScrollIndicatorTopInset
